@@ -150,6 +150,21 @@ class ScreensShotsTest {
     @Test fun chatDark() = shot("chat-dark", before = ::chat) { ChatScreen("ses_1", Nav(), {}) }
     @Test fun chatLight() = shot("chat-light", "light", ::chat) { ChatScreen("ses_1", Nav(), {}) }
 
+    /** The user's picture behind the chat: black and white on purpose, the hardest one to read over. */
+    private fun picture() {
+        chat()
+        val a = compose.activity.application
+        val b = Bitmap.createBitmap(900, 1600, Bitmap.Config.ARGB_8888)
+        android.graphics.Canvas(b).run { drawColor(android.graphics.Color.BLACK); for (y in 0 until 8 step 2) drawRect(0f, y * 200f, 900f, (y + 1) * 200f, android.graphics.Paint().apply { color = android.graphics.Color.WHITE }) }
+        val f = File(a.cacheDir, "bg.png").apply { outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+        val src = System.getenv("SHOT_BG")?.let(::File)?.takeIf { it.exists() } ?: f
+        kotlinx.coroutines.runBlocking { assertTrue(app.ocmobile.ui.components.ChatPicture.set(a, android.net.Uri.fromFile(src))) }
+    }
+    @Test fun chatPictureDark() = shot("chat-picture-dark", before = ::picture) { ChatScreen("ses_1", Nav(), {}) }
+    @Test fun chatPictureLight() = shot("chat-picture-light", "light", ::picture) { ChatScreen("ses_1", Nav(), {}) }
+    @Test @Config(qualifiers = "ru-w411dp-h1900dp-xxhdpi") fun pictureSettingsDark() = shot("picture-settings-dark", before = ::picture) { app.ocmobile.ui.screens.AppearanceScreen(Nav()) }
+    @Test @Config(qualifiers = "ru-w411dp-h1900dp-xxhdpi") fun pictureSettingsLight() = shot("picture-settings-light", "light", ::picture) { app.ocmobile.ui.screens.AppearanceScreen(Nav()) }
+
     /** The agent changed and showed settings: rows with live switches in the reply. */
     private fun appRows() {
         chat()

@@ -132,7 +132,7 @@ object Attachments {
     }.getOrDefault(0f)
 
     /** The picture as a JPEG of at most [MAX_EDGE]; null when the phone can't read it. */
-    private fun recompress(b: ByteArray): ByteArray? {
+    internal fun recompress(b: ByteArray): ByteArray? {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(b, 0, b.size, bounds)
         var sample = 1

@@ -66,6 +66,7 @@ object AppControl {
             choice("reply_font", "Reply font", "Appearance", listOf("" to "The look's own", "sans" to "Sans", "serif" to "Serif", "mono" to "Monospace"), { p.replyFont }) { p.replyFont = it },
             choice("line_spacing", "Line spacing", "Appearance", listOf("tight" to "Tight", "" to "Normal", "loose" to "Loose"), { p.lineSpacing }) { p.lineSpacing = it },
             choice("message_space", "Space between messages", "Appearance", listOf("compact" to "Compact", "" to "Normal", "roomy" to "Roomy"), { p.chatDensity }) { p.chatDensity = it },
+            choice("chat_background_dim", "Dim the chat background", "Appearance", (app.ocmobile.ui.components.ChatPicture.LEAST..app.ocmobile.ui.components.ChatPicture.MOST step app.ocmobile.ui.components.ChatPicture.STEP).map { "$it" to "$it%" }, { p.chatBgDim }) { p.chatBgDim = it },
             choice("code_size", "Code text size", "Appearance", CODE_SIZES, { p.codeSize }) { p.codeSize = it },
             switch("wrap_lines", "Wrap long lines", "Appearance", { p.wrapLines }) { p.wrapLines = it },
             switch("winter", "Winter look", "Winter", { p.winter }) { p.winter = it },

@@ -83,6 +83,7 @@ import app.ocmobile.ui.components.Txt
 import app.ocmobile.ui.components.rememberComposerState
 import app.ocmobile.ui.theme.Ic
 import app.ocmobile.ui.theme.Oc
+import app.ocmobile.ui.components.chatPicture
 import app.ocmobile.ui.theme.lookBackdrop
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
@@ -306,7 +307,7 @@ fun ChatScreen(id: String, nav: Nav, onMenu: () -> Unit) {
     // "to the end" button read it while laying out, not while composing (that rebuilt the whole chat each frame)
     val bottomPadState = remember { mutableStateOf(0.dp) }
     var bottomPad by bottomPadState
-    Box(Modifier.fillMaxSize().lookBackdrop().imePadding()) {
+    Box(Modifier.fillMaxSize().lookBackdrop().chatPicture().imePadding()) {
         Box(Modifier.fillMaxSize()) {
             val skeleton = chat.loading && chat.messages.isEmpty()
             // the shape of a conversation while it loads, fading out as the messages fade in

@@ -50,6 +50,9 @@ class Feature(val icon: ImageVector, val title: String, val text: String)
 object WhatsNewFeatures {
     val byVersion: Map<String, List<Feature>> by lazy {
         mapOf(
+            "0.0.5 beta-1 fix-2" to listOf(
+                Feature(Ic.Image, "Your own picture behind the chat", "Pick it in Settings, Appearance, and dim it as much as you need to read the text"),
+            ),
             "0.0.5 beta-1 fix-1" to listOf(
                 Feature(Ic.Key, "A provider stays disconnected", "The last one used to come back to the list. When the server refuses, you now see why, and you can add it again any time"),
                 Feature(Ic.Folder, "Chats with files answer again", "Some chats stopped after a ZIP or another file. They go on now, the old ones too"),
