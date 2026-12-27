@@ -2443,3 +2443,12 @@ Custom provider in Providers now takes them too: paste the address and the key	�
 A typeface of our own	Свой шрифт
 typ0, drawn by us, in the whole app	typ0, нарисованный нами, во всём приложении
 A crash after opening many chats, an error when you edited a message while the reply was still going, limits that disappeared on mobile data, a hint that ran under the microphone	Вылет после открытия многих чатов, ошибка при правке сообщения во время ответа, лимиты, пропадавшие в мобильной сети, подсказка, заходившая под микрофон
+Couldn't disconnect	Не удалось отключить
+A provider stays disconnected	Отключённый провайдер не возвращается
+The last one used to come back to the list. When the server refuses, you now see why, and you can add it again any time	Последний из списка появлялся снова. Если сервер отказал, теперь видно почему, а вернуть провайдера можно в любой момент
+Chats with files answer again	Чаты с файлами снова отвечают
+Some chats stopped after a ZIP or another file. They go on now, the old ones too	Некоторые чаты замолкали после ZIP или другого файла. Теперь они продолжаются, и старые тоже
+A broken picture repairs itself	Рассыпавшийся экран чинит себя сам
+On some phones the screen fell apart into triangles. The app now notices it and draws in a safer way	На некоторых телефонах экран рассыпался на треугольники. Теперь приложение это замечает и рисует более надёжным способом
+The key is picked up after you copy it	Скопированный ключ подхватывается сам
+Copy it in the browser and come back. There is also a button to paste it	Скопируйте его в браузере и вернитесь. Есть и кнопка, чтобы вставить вручную

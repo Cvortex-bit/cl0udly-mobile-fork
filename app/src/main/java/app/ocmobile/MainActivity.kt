@@ -15,6 +15,7 @@ class MainActivity : ComponentActivity() {
         // no saved state: the app was started fresh, not brought back from the background
         if (savedInstanceState == null) app.ocmobile.ui.NavMemory.startFresh()
         setContent { OcTheme { OcRoot() } }
+        app.ocmobile.ui.ScreenGuard.apply(this)
         handle(intent)
     }
 

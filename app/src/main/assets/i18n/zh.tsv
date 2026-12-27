@@ -2443,3 +2443,12 @@ Custom provider in Providers now takes them too: paste the address and the key	�
 A typeface of our own	我们自己的字体
 typ0, drawn by us, in the whole app	typ0，由我们绘制，用于整个应用
 A crash after opening many chats, an error when you edited a message while the reply was still going, limits that disappeared on mobile data, a hint that ran under the microphone	打开多个聊天后的崩溃、回复过程中编辑消息时的错误、使用移动数据时限额消失、提示文字被麦克风遮挡
+Couldn't disconnect	无法断开
+A provider stays disconnected	断开的提供商不会再回来
+The last one used to come back to the list. When the server refuses, you now see why, and you can add it again any time	以前最后一个会重新出现在列表中。现在服务器拒绝时会说明原因，你也可以随时重新添加
+Chats with files answer again	带文件的对话恢复回复
+Some chats stopped after a ZIP or another file. They go on now, the old ones too	有些对话在发送 ZIP 或其他文件后就停了。现在可以继续，旧对话也一样
+A broken picture repairs itself	花屏会自动修复
+On some phones the screen fell apart into triangles. The app now notices it and draws in a safer way	在某些手机上，屏幕会碎成三角形。现在应用会发现并改用更稳妥的方式绘制
+The key is picked up after you copy it	复制密钥后会自动识别
+Copy it in the browser and come back. There is also a button to paste it	在浏览器中复制后返回即可。也有粘贴按钮

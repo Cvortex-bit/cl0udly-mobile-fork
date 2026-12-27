@@ -2443,3 +2443,12 @@ Custom provider in Providers now takes them too: paste the address and the key	P
 A typeface of our own	Huruf buatan kami sendiri
 typ0, drawn by us, in the whole app	typ0, digambar oleh kami, di seluruh aplikasi
 A crash after opening many chats, an error when you edited a message while the reply was still going, limits that disappeared on mobile data, a hint that ran under the microphone	Aplikasi tertutup setelah membuka banyak chat, galat saat mengedit pesan ketika balasan masih berjalan, batas yang hilang di data seluler, petunjuk yang masuk ke bawah mikrofon
+Couldn't disconnect	Gagal memutuskan
+A provider stays disconnected	Penyedia yang diputus tidak kembali
+The last one used to come back to the list. When the server refuses, you now see why, and you can add it again any time	Yang terakhir dulu muncul lagi di daftar. Jika server menolak, kini alasannya terlihat, dan Anda bisa menambahkannya lagi kapan saja
+Chats with files answer again	Obrolan dengan file menjawab lagi
+Some chats stopped after a ZIP or another file. They go on now, the old ones too	Beberapa obrolan berhenti setelah ZIP atau file lain. Kini semuanya berlanjut, termasuk yang lama
+A broken picture repairs itself	Layar yang rusak memperbaiki diri
+On some phones the screen fell apart into triangles. The app now notices it and draws in a safer way	Di beberapa ponsel layar pecah menjadi segitiga. Kini aplikasi menyadarinya dan menggambar dengan cara yang lebih aman
+The key is picked up after you copy it	Kunci terbaca setelah disalin
+Copy it in the browser and come back. There is also a button to paste it	Salin di browser lalu kembali. Ada juga tombol untuk menempelkannya

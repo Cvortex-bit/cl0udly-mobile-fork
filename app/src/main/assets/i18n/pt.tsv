@@ -2443,3 +2443,12 @@ Custom provider in Providers now takes them too: paste the address and the key	O
 A typeface of our own	Uma fonte só nossa
 typ0, drawn by us, in the whole app	typ0, desenhada por nós, em todo o app
 A crash after opening many chats, an error when you edited a message while the reply was still going, limits that disappeared on mobile data, a hint that ran under the microphone	Uma falha após abrir muitos chats, um erro ao editar uma mensagem durante a resposta, limites que sumiam nos dados móveis, uma dica que ficava sob o microfone
+Couldn't disconnect	Não foi possível desconectar
+A provider stays disconnected	Um provedor desconectado não volta
+The last one used to come back to the list. When the server refuses, you now see why, and you can add it again any time	O último voltava para a lista. Quando o servidor recusa, agora você vê o motivo, e pode adicioná-lo de novo quando quiser
+Chats with files answer again	Conversas com arquivos respondem de novo
+Some chats stopped after a ZIP or another file. They go on now, the old ones too	Algumas conversas paravam depois de um ZIP ou outro arquivo. Agora elas continuam, as antigas também
+A broken picture repairs itself	Uma tela quebrada se conserta sozinha
+On some phones the screen fell apart into triangles. The app now notices it and draws in a safer way	Em alguns celulares a tela se desfazia em triângulos. Agora o app percebe e desenha de um jeito mais seguro
+The key is picked up after you copy it	A chave é reconhecida depois de copiada
+Copy it in the browser and come back. There is also a button to paste it	Copie no navegador e volte. Também há um botão para colar
