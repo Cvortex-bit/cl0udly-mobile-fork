@@ -50,6 +50,11 @@ class Feature(val icon: ImageVector, val title: String, val text: String)
 object WhatsNewFeatures {
     val byVersion: Map<String, List<Feature>> by lazy {
         mapOf(
+            "0.0.5 beta-1 fix-3" to listOf(
+                Feature(Ic.Moon, "The server rests when you leave", "Swipe the app away with nothing running and the server stops. Work in progress is finished first"),
+                Feature(Ic.Refresh, "It starts again after Force Stop", "What was left from before is cleared away, and a taken port is no longer a dead end"),
+                Feature(Ic.ListCheck, "Choose where the steps are", "The whole list in the chat, or one line above the input: Settings, Appearance, Side menu and layout"),
+            ),
             "0.0.5 beta-1 fix-2" to listOf(
                 Feature(Ic.Image, "Your own picture behind the chat", "Pick it in Settings, Appearance, and dim it as much as you need to read the text"),
             ),

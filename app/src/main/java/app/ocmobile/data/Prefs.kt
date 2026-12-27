@@ -92,6 +92,7 @@ class Prefs(ctx: Context) {
     var autostartAsked by bool("autostart_asked", false)  // the maker's own Autostart page was opened (Vendor)
     var nextSteps by bool("next_steps", true)             // the cloud offers what to do next after finished work
     var replyFiles by bool("reply_files", true)           // "Files, 3" under a reply that changed files
+    var planPlace by str("plan_place", "chat")            // chat: the whole plan in the chat | line: one line above the input
     var composerChips by bool("composer_chips", true)     // folder · branch above the input in a code chat
     var micHold by bool("mic_hold", true)                 // hold the mic to dictate, let go to insert
     var searchProjects by bool("search_projects", true)   // search finds projects too
@@ -269,6 +270,7 @@ class Prefs(ctx: Context) {
     /** The app version and time the space was last counted (StorageCheck). */
     var storageCheckedVersion by lng("storage_checked_version", 0L)
     var storageCheckedAt by lng("storage_checked_at", 0L)
+    var stopOnSwipe by bool("stop_on_swipe", true)        // swiped away with nothing running: the server stops
     var autoStartServer by bool("auto_start", true)
     var noSeccomp by bool("no_seccomp", false)
     var runtimeReady by bool("runtime_ready", false)

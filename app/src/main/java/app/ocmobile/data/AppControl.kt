@@ -79,6 +79,7 @@ object AppControl {
             switch("bottom_tabs", "Show tabs", "Layout", { p.tabBar }) { p.tabBar = it },
             switch("hold_mic", "Hold the mic to dictate", "Layout", { p.micHold }) { p.micHold = it },
             switch("next_steps", "Suggest what to do next", "Layout", { p.nextSteps }) { p.nextSteps = it },
+            choice("steps_place", "Steps while it works", "Layout", app.ocmobile.ui.screens.PLAN_PLACES, { p.planPlace }) { p.planPlace = it },
             switch("changed_files", "Changed files under a reply", "Layout", { p.replyFiles }) { p.replyFiles = it },
             switch("reply_speed", "Reply speed", "Layout", { p.speedShow }) { p.speedShow = it },
             switch("compact_menu", "Compact rows", "Side menu", { p.drawerCompact }) { p.drawerCompact = it },
@@ -103,6 +104,7 @@ object AppControl {
                 if (Graph.runtime.serverAlive) runCatching { Graph.app.startService(Intent(Graph.app, app.ocmobile.runtime.ServerService::class.java).setAction(act)) }
             },
             switch("start_with_app", "Start with the app", "OpenCode", { p.autoStartServer }) { p.autoStartServer = it },
+            switch("stop_on_swipe", "Stop when the app is swiped away", "OpenCode", { p.stopOnSwipe }) { p.stopOnSwipe = it },
             switch("continue_tasks", "Continue cut-off tasks", "OpenCode", { p.autoResume }) { p.autoResume = it },
             switch("undo_history", "Keep undo history", "OpenCode", { p.undoHistory }, { if (!it) "Edits the agent makes after this can't be undone." else null }) { v ->
                 p.undoHistory = v

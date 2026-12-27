@@ -2463,3 +2463,14 @@ If not, dim the picture a bit more.	Se não, suavize mais a imagem.
 Small grey text looks like this.	O texto pequeno e cinza fica assim.
 Your own picture behind the chat	Sua própria imagem atrás do chat
 Pick it in Settings, Appearance, and dim it as much as you need to read the text	Escolha em Configurações, Aparência, e suavize até o texto ficar fácil de ler
+Steps while it works	Etapas durante o trabalho
+The whole list in the chat	A lista inteira no chat
+One line above the input	Uma linha acima do campo
+Stop when the app is swiped away	Parar quando o app é descartado
+After running work is done; stays on for scheduled tasks and connectors	Depois de terminar o trabalho; continua ligado para tarefas agendadas e conectores
+The server rests when you leave	O servidor descansa quando você sai
+Swipe the app away with nothing running and the server stops. Work in progress is finished first	Descarte o app sem nada em execução e o servidor para. O trabalho em andamento termina antes
+It starts again after Force Stop	Volta a iniciar após a parada forçada
+What was left from before is cleared away, and a taken port is no longer a dead end	O que sobrou de antes é removido, e uma porta ocupada não trava mais o início
+Choose where the steps are	Escolha onde ficam as etapas
+The whole list in the chat, or one line above the input: Settings, Appearance, Side menu and layout	A lista inteira no chat ou uma linha acima do campo: Configurações, Aparência, Menu lateral e layout

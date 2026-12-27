@@ -2463,3 +2463,14 @@ If not, dim the picture a bit more.	Если нет, приглуши карти
 Small grey text looks like this.	Так выглядит мелкий серый текст.
 Your own picture behind the chat	Своя картинка за чатом
 Pick it in Settings, Appearance, and dim it as much as you need to read the text	Выбери её в настройках, раздел «Внешний вид», и приглуши так, чтобы текст легко читался
+Steps while it works	Шаги во время работы
+The whole list in the chat	Весь список в чате
+One line above the input	Одна строка над полем ввода
+Stop when the app is swiped away	Останавливать, когда приложение смахнули
+After running work is done; stays on for scheduled tasks and connectors	Сначала закончит работу; с задачами по расписанию и коннекторами не остановится
+The server rests when you leave	Сервер отдыхает, когда вы вышли
+Swipe the app away with nothing running and the server stops. Work in progress is finished first	Смахните приложение, когда ничего не запущено, и сервер остановится. Начатую работу он сначала закончит
+It starts again after Force Stop	Запускается после принудительной остановки
+What was left from before is cleared away, and a taken port is no longer a dead end	Остатки прошлого запуска убираются, а занятый порт больше не мешает
+Choose where the steps are	Выберите, где показывать шаги
+The whole list in the chat, or one line above the input: Settings, Appearance, Side menu and layout	Весь список в чате или одна строка над полем ввода: Настройки, Внешний вид, Боковое меню и раскладка

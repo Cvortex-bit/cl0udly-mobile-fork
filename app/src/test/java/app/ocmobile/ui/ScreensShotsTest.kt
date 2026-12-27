@@ -253,6 +253,12 @@ class ScreensShotsTest {
         c.todos = list.map { (a, b) -> app.ocmobile.data.Todo(a, b, "high") }
     }
     @Test fun atWorkDark() = shot("at-work-dark", before = ::atWork) { ChatScreen("ses_1", Nav(), {}) }
+    /** Settings, Layout: the plan as one line above the input, and not in the chat a second time. */
+    private fun atWorkLine() { Graph.prefs.planPlace = "line"; atWork() }
+    @Test fun atWorkLineDark() = shot("at-work-line-dark", before = ::atWorkLine, then = { compose.onNodeWithText("2/4").assertExists(); compose.onNodeWithText("Оживить диагностику и протокол на JS").assertExists() }) { ChatScreen("ses_1", Nav(), {}) }
+    @Test fun atWorkLineLight() = shot("at-work-line-light", "light", ::atWorkLine) { ChatScreen("ses_1", Nav(), {}) }
+    @Test @Config(qualifiers = "ru-w411dp-h1900dp-xxhdpi") fun layoutLight() = shot("layout-light", "light") { app.ocmobile.ui.screens.LayoutScreen(Nav()) }
+    @Test @Config(qualifiers = "ru-w411dp-h1900dp-xxhdpi") fun layoutDark() = shot("layout-dark") { app.ocmobile.ui.screens.LayoutScreen(Nav()) }
     @Test fun atWorkOpen() = shot("at-work-open", "light", ::atWork, then = { compose.onNodeWithText("Оживить диагностику и протокол на JS").performClick(); compose.mainClock.advanceTimeBy(800) }) { ChatScreen("ses_1", Nav(), {}) }
 
     /** Every family of languages in its colours, a long block while it is typed, a wide table, a diff. */
