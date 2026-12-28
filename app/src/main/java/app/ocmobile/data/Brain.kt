@@ -15,6 +15,7 @@ import java.io.File
  */
 object Brain {
     private const val PLUGIN = "cl0udly-brain.js"
+    private const val EXTRA = "imagegen.js"
     private val configDir: File get() = Graph.paths.host("/root/.config/opencode")
 
     /** Copies the plugin into the environment; the server loads it when it starts. */
@@ -22,6 +23,14 @@ object Brain {
         runCatching {
             val bytes = Graph.app.assets.open("brain/$PLUGIN").use { it.readBytes() }
             val f = File(configDir, "plugin/$PLUGIN")
+            f.parentFile?.mkdirs()
+            if (!f.exists() || !f.readBytes().contentEquals(bytes)) f.writeBytes(bytes)
+        }
+        // A standalone copy of generate_image: if an official app update replaces the main plugin
+        // with one that lacks it, this file (left in the plugin folder) still provides the tool.
+        runCatching {
+            val bytes = Graph.app.assets.open("brain/$EXTRA").use { it.readBytes() }
+            val f = File(configDir, "plugin/$EXTRA")
             f.parentFile?.mkdirs()
             if (!f.exists() || !f.readBytes().contentEquals(bytes)) f.writeBytes(bytes)
         }
