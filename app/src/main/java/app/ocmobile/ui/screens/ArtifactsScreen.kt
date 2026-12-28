@@ -96,7 +96,7 @@ private fun fromTools(s: app.ocmobile.api.Session, msgs: List<app.ocmobile.api.M
         if (st.str("status") != "completed") continue
         val input = st.obj("input")
         val path = input?.str("filePath") ?: st.obj("metadata")?.str("filePath") ?: continue
-        val content = if (tool == "write") input.str("content") else null
+        val content = if (tool == "write") input?.str("content") else null
         val at = st.obj("time")?.long("end") ?: s.time.updated
         out.remove(path)
         out[path] = Artifact(path, s.displayTitle, at, 0, 0, content, st.obj("metadata")?.str("diff"), path = path, sessionId = s.id, dir = s.directory)
