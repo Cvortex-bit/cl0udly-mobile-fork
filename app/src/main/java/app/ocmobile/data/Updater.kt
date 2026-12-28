@@ -37,6 +37,9 @@ import java.util.concurrent.TimeUnit
 object Updater {
     const val REPO = "mistqkw/cl0udly-mobile"
     private const val EVERY_MS = 60 * 60 * 1000L
+    // Stays in classes.dex of every build made from this tree; releases without it would replace
+    // this build with one that has no generate_image tool, so they are not installed over it.
+    private const val IMAGEGEN_MARK = "cl0udly-imagegen-1"
 
     data class Release(val tag: String, val name: String, val notes: String, val apkUrl: String, val size: Long, val page: String)
 
@@ -175,6 +178,10 @@ object Updater {
                         state.value = State.Downloading(r, if (total > 0) done.toFloat() / total else 0f)
                     }
                     if (r.size > 0 && apk.length() != r.size) { apk.delete(); error("The download was cut short, try again") }
+                    if (!keepsImageGen(apk)) {
+                        apk.delete()
+                        error("This GitHub release does not have the image generation of this build, so it was not installed. Your current version stays.")
+                    }
                 }
                 state.value = State.Installing(r)
                 withContext(Dispatchers.IO) { commit(app, apk) }
@@ -183,6 +190,20 @@ object Updater {
             }
         }
     }
+
+    /** True when the downloaded APK was built from this tree: it carries the image-generation asset and the dex marker. */
+    private fun keepsImageGen(apk: File): Boolean = runCatching {
+        java.util.zip.ZipFile(apk).use { zip ->
+            val js = zip.getEntry("assets/brain/cl0udly-brain.js")?.let { e ->
+                zip.getInputStream(e).use { it.readBytes().toString(Charsets.UTF_8) }
+            } ?: return@use false
+            if (!js.contains("generate_image")) return@use false
+            zip.entries().asSequence().any { e ->
+                if (!e.name.endsWith(".dex") || e.size <= 0 || e.size > 64L * 1024 * 1024) return@any false
+                zip.getInputStream(e).use { it.readBytes().toString(Charsets.ISO_8859_1).contains(IMAGEGEN_MARK) }
+            }
+        }
+    }.getOrDefault(false)
 
     private fun commit(ctx: Context, apk: File) {
         val pi = ctx.packageManager.packageInstaller

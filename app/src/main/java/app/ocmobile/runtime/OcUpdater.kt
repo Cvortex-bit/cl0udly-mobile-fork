@@ -121,7 +121,7 @@ class OcUpdater(private val rt: RuntimeController, private val scope: CoroutineS
     }
 
     private fun latest(): Triple<String, String, String>? {
-        val body = Downloader.getText("https://api.github.com/repos/anomalyco/opencode/releases?per_page=40")
+        val body = Downloader.getText("https://api.github.com/repos/anomalyco/opencode/releases?per_page=100")
         return Json.parseToJsonElement(body).jsonArray.mapNotNull { e ->
             val o = e as? JsonObject ?: return@mapNotNull null
             if (o.str("draft") == "true" || o.str("prerelease") == "true") return@mapNotNull null

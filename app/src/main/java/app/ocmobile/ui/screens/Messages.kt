@@ -620,6 +620,7 @@ internal fun toolIcon(name: String): ImageVector = when {
     name in setOf("grep", "glob", "list", "codesearch") -> Ic.Search
     name.startsWith("web") -> Ic.Globe
     name == "task" -> Ic.Bot
+    name == "generate_image" -> Ic.Image
     name.startsWith("todo") -> Ic.ListCheck
     app.ocmobile.ui.components.appTool(name) != null -> Ic.Sliders
     else -> Ic.Wrench
@@ -664,6 +665,17 @@ fun ToolCard(p: Part, onImage: (String) -> Unit) {
                 else -> Ico(Ic.Check, tint = c.ok, size = 18.dp)
             }
         }
+        // pictures a tool made or looked at show right away, without expanding the card
+        val pictures = state?.arr("attachments")?.mapNotNull { a ->
+            val o = a as? JsonObject ?: return@mapNotNull null
+            if (o.str("mime")?.startsWith("image/") == true) o.str("url") else null
+        }.orEmpty()
+        if (pictures.isNotEmpty()) Column(
+            Modifier.fillMaxWidth().padding(start = 14.dp, end = 14.dp, bottom = if (open) 10.dp else 14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            pictures.forEach { u -> app.ocmobile.ui.components.ChatImage(u, { onImage(u) }) }
+        }
         // live terminal: while a command runs its output is visible right away, without expanding
         val live = name == "bash" && (status == "running" || status == "pending") && !open
         AnimatedVisibility(live, enter = androidx.compose.animation.expandVertically(androidx.compose.animation.core.tween(Mo.MEDIUM, easing = Mo.Out)), exit = androidx.compose.animation.shrinkVertically(androidx.compose.animation.core.tween(Mo.SCREEN, easing = Mo.Out))) {
@@ -685,10 +697,6 @@ fun ToolCard(p: Part, onImage: (String) -> Unit) {
                     input?.firstStr("command")?.let { CodeBlock(it, "shell") }
                     if (diff != null && diff.isNotBlank()) DiffView(diff)
                     else if (output.isNotBlank()) CodeBlock(output.take(6000) + if (output.length > 6000) "\n… (${output.length - 6000} more chars)" else "", if (status == "error") "error" else "output") // i18n-ignore
-                    state?.arr("attachments")?.forEach { a ->
-                        val o = a as? JsonObject ?: return@forEach
-                        if (o.str("mime")?.startsWith("image/") == true) o.str("url")?.let { u -> app.ocmobile.ui.components.ChatImage(u, { onImage(u) }) }
-                    }
                 }
             }
         }

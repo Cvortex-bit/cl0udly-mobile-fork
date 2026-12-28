@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -36,11 +37,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import app.ocmobile.Graph
 import app.ocmobile.api.long
 import app.ocmobile.api.obj
@@ -77,19 +80,23 @@ private data class Artifact(
 /** Pages and pictures run like in Claude; everything else opens as code. */
 private val RUNNABLE = setOf("html", "htm", "svg")
 private fun Artifact.runnable() = file.substringAfterLast('.', "").lowercase() in RUNNABLE
+private val PICTURES = setOf("png", "jpg", "jpeg", "webp", "gif")
+private fun Artifact.picture() = file.substringAfterLast('.', "").lowercase() in PICTURES
 
 private val WRITES = setOf("edit", "write", "apply_patch", "patch", "multiedit")
+private val GENERATED = setOf("generate_image")
 
 /** Files the agent wrote or edited in a session, from its finished tool calls; the newest call per file wins. */
 private fun fromTools(s: app.ocmobile.api.Session, msgs: List<app.ocmobile.api.MessageWithParts>): List<Artifact> {
     val out = LinkedHashMap<String, Artifact>()
     for (m in msgs) for (p in m.parts) {
-        if (p.type != "tool" || p.raw.str("tool") !in WRITES) continue
+        val tool = p.raw.str("tool")
+        if (p.type != "tool" || (tool !in WRITES && tool !in GENERATED)) continue
         val st = p.raw.obj("state") ?: continue
         if (st.str("status") != "completed") continue
         val input = st.obj("input")
-        val path = input?.str("filePath") ?: continue
-        val content = if (p.raw.str("tool") == "write") input.str("content") else null
+        val path = input?.str("filePath") ?: st.obj("metadata")?.str("filePath") ?: continue
+        val content = if (tool == "write") input.str("content") else null
         val at = st.obj("time")?.long("end") ?: s.time.updated
         out.remove(path)
         out[path] = Artifact(path, s.displayTitle, at, 0, 0, content, st.obj("metadata")?.str("diff"), path = path, sessionId = s.id, dir = s.directory)
@@ -152,7 +159,10 @@ fun ArtifactsScreen(nav: Nav, onMenu: () -> Unit) {
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Box(Modifier.size(width = 126.dp, height = 84.dp).clip(Oc.round(18.dp)).background(c.surface), contentAlignment = Alignment.Center) {
-                            Txt(a.file.substringAfterLast('.', "").uppercase().take(5).ifBlank { "FILE" }, size = 20.sp, color = c.textDim)
+                            if (a.picture() && !Graph.devices.isRemote) AsyncImage(
+                                model = app.ocmobile.ui.components.imageModel(app.ocmobile.data.PhoneBridge.previewUrl(a.path)),
+                                contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize(),
+                            ) else Txt(a.file.substringAfterLast('.', "").uppercase().take(5).ifBlank { "FILE" }, size = 20.sp, color = c.textDim)
                         }
                         Spacer(Modifier.width(18.dp))
                         Column(Modifier.weight(1f)) {
@@ -183,16 +193,17 @@ private fun ArtifactSheet(a: Artifact, nav: Nav, onDismiss: () -> Unit) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     val clip = LocalClipboardManager.current
     val local = !Graph.devices.isRemote
+    val picture = a.picture()
     var text by remember(a) { mutableStateOf(a.content) }
     LaunchedEffect(a) {
-        if (text == null) text = runCatching {
+        if (text == null && !picture) text = runCatching {
             if (local) kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { Graph.paths.host(a.path).takeIf { it.isFile && it.length() < 2_000_000 }?.readText() }
             else Graph.api.fileContent(a.path, a.dir)?.str("content")
         }.getOrNull()
     }
     // runs from the phone's own preview server when the file is here, so its pictures and scripts load too
     val url = if (local) app.ocmobile.data.PhoneBridge.previewUrl(a.path) else null
-    var code by remember(a) { mutableStateOf(!a.runnable()) }
+    var code by remember(a) { mutableStateOf(!a.runnable() && !picture) }
     var menu by remember { mutableStateOf(false) }
     val name = a.file.substringAfterLast('/')
     OcSheet(onDismiss, name, skipHalf = true) {
@@ -201,7 +212,12 @@ private fun ArtifactSheet(a: Artifact, nav: Nav, onDismiss: () -> Unit) {
                 Txt(a.file, Modifier.weight(1f), size = 14.sp, color = c.textDim, maxLines = 1, raw = true)
                 IconBtn(Ic.More, { menu = true }, size = 40.dp, iconSize = 20.dp)
             }
-            if (!code && a.runnable() && (url != null || text != null)) {
+            if (!code && picture && url != null) {
+                AsyncImage(
+                    model = app.ocmobile.ui.components.imageModel(url), contentDescription = name, contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 160.dp, max = 560.dp).clip(Oc.round(16.dp)).background(c.surface).border(1.dp, c.border, Oc.round(16.dp)),
+                )
+            } else if (!code && a.runnable() && (url != null || text != null)) {
                 androidx.compose.ui.viewinterop.AndroidView(
                     factory = { cx ->
                         android.webkit.WebView(cx).apply {
@@ -218,15 +234,16 @@ private fun ArtifactSheet(a: Artifact, nav: Nav, onDismiss: () -> Unit) {
                 )
             } else Column(Modifier.verticalScroll(rememberScrollState())) {
                 val t = text
-                if (t != null) CodeBlock(t, a.file.substringAfterLast('.', ""))
+                if (picture) Txt("This picture is saved on the computer running the chat; open it there.", size = 15.sp, color = c.textDim)
+                else if (t != null) CodeBlock(t, a.file.substringAfterLast('.', ""))
                 else a.patch?.let { DiffView(it) } ?: Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) { Spinner(24.dp) }
             }
         }
     }
     if (menu) app.ocmobile.ui.components.FloatMenu({ menu = false }, listOfNotNull(
         if (a.runnable()) app.ocmobile.ui.components.FloatItem(if (code) "Run" else "View code", if (code) Ic.Play else Ic.Code) { code = !code } else null,
-        if (a.runnable() && url != null) app.ocmobile.ui.components.FloatItem("Open full screen", Ic.Expand) { onDismiss(); nav.push(app.ocmobile.ui.Route.Preview(url, a.sessionId)) } else null,
-        if (a.runnable() && url != null) app.ocmobile.ui.components.FloatItem("Open in browser", Ic.External) {
+        if ((a.runnable() || picture) && url != null) app.ocmobile.ui.components.FloatItem("Open full screen", Ic.Expand) { onDismiss(); nav.push(app.ocmobile.ui.Route.Preview(url, a.sessionId)) } else null,
+        if ((a.runnable() || picture) && url != null) app.ocmobile.ui.components.FloatItem("Open in browser", Ic.External) {
             runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
         } else null,
         text?.let { t -> app.ocmobile.ui.components.FloatItem("Copy", Ic.Copy) { clip.setText(AnnotatedString(t)); app.ocmobile.ui.components.copiedNote() } },
